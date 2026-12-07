@@ -17,9 +17,4 @@ networkPolicy:
         protocol: TCP
   egress:
     restrict: true
-    rules:
-      - to:
-          - ipBlock:
-              cidr: 0.0.0.0/0
-              except:
-                - 192.168.0.0/16
+    allowDNS: true
