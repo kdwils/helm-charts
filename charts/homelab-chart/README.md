@@ -1,6 +1,6 @@
 # homelab-chart
 
-![Version: 0.2.0](https://img.shields.io/badge/Version-0.2.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.16.0](https://img.shields.io/badge/AppVersion-1.16.0-informational?style=flat-square)
+![Version: 0.3.0](https://img.shields.io/badge/Version-0.3.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.16.0](https://img.shields.io/badge/AppVersion-1.16.0-informational?style=flat-square)
 
 Helm chart for generic kubernetes deployments
 
@@ -93,6 +93,21 @@ Helm chart for generic kubernetes deployments
 | ingress.hosts[0].paths[0].pathType | string | `"ImplementationSpecific"` |  |
 | ingress.tls | list | `[]` |  |
 | initContainers | list | `[]` |  |
+| networkPolicy.annotations | object | `{}` |  |
+| networkPolicy.egress.allowDNS | bool | `true` |  |
+| networkPolicy.egress.restrict | bool | `false` |  |
+| networkPolicy.egress.rules | list | `[]` |  |
+| networkPolicy.enabled | bool | `false` |  |
+| networkPolicy.ingress.allowGateway | bool | `true` |  |
+| networkPolicy.ingress.allowMonitoring | bool | `false` |  |
+| networkPolicy.ingress.allowSameNamespace | bool | `false` |  |
+| networkPolicy.ingress.allowedNamespaces | list | `[]` |  |
+| networkPolicy.ingress.from | list | `[]` |  |
+| networkPolicy.ingress.gatewayNamespace | string | `"envoy-gateway-system"` |  |
+| networkPolicy.ingress.monitoringNamespace | string | `"monitoring"` |  |
+| networkPolicy.ingress.ports | list | `[]` |  |
+| networkPolicy.ingress.restrict | bool | `true` |  |
+| networkPolicy.ingress.rules | list | `[]` |  |
 | postgres.clusters | list | `[]` |  |
 | pvc.create | bool | `false` |  |
 | pvc.pvcs | list | `[]` |  |

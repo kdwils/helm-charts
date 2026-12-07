@@ -471,6 +471,56 @@ securityPolicies: []
 #       headersToBackend:
 #         - authorization
 
+# @schema type:object;description:NetworkPolicy restricting traffic to and from the release's pods
+networkPolicy:
+  # @schema type:boolean;default:false;description:Specifies whether a NetworkPolicy should be created
+  enabled: false
+  # @schema type:object;additionalProperties:true;description:Annotations to add to the NetworkPolicy
+  annotations: {}
+  # @schema type:object;description:Ingress rules
+  ingress:
+    # @schema type:boolean;default:true;description:Restrict ingress. When false, all ingress is allowed
+    restrict: true
+    # @schema type:boolean;default:true;description:Allow ingress from the Envoy Gateway namespace (HTTPRoute traffic)
+    allowGateway: true
+    # @schema type:string;default:envoy-gateway-system;description:Namespace the Envoy Gateway data plane runs in
+    gatewayNamespace: envoy-gateway-system
+    # @schema type:boolean;default:false;description:Allow ingress from pods in the release namespace
+    allowSameNamespace: false
+    # @schema type:boolean;default:false;description:Allow ingress from the monitoring namespace (Prometheus scraping)
+    allowMonitoring: false
+    # @schema type:string;default:monitoring;description:Namespace Prometheus runs in
+    monitoringNamespace: monitoring
+    # @schema type:array;item:string;description:Additional namespaces (by name) allowed to reach the pods
+    allowedNamespaces: []
+    # @schema type:array;item:object;description:Additional raw NetworkPolicyPeer entries (spec.ingress[].from)
+    from: []
+    # @schema type:array;item:object;description:Limit allowed ingress to these ports (spec.ingress[].ports). Empty allows all ports
+    ports: []
+    # @schema type:array;item:object;description:Additional raw NetworkPolicyIngressRule entries appended as-is
+    rules: []
+  # @schema type:object;description:Egress rules
+  egress:
+    # @schema type:boolean;default:false;description:Restrict egress. When false, all egress is allowed
+    restrict: false
+    # @schema type:boolean;default:true;description:Allow DNS to kube-system when egress is restricted
+    allowDNS: true
+    # @schema type:array;item:object;description:Raw NetworkPolicyEgressRule entries appended when egress is restricted
+    rules: []
+  # Example (public app behind the gateway, prometheus scraping, egress to a database):
+  #   enabled: true
+  #   ingress:
+  #     allowMonitoring: true
+  #   egress:
+  #     restrict: true
+  #     rules:
+  #       - to:
+  #           - namespaceSelector:
+  #               matchLabels:
+  #                 kubernetes.io/metadata.name: nats
+  #         ports:
+  #           - port: 4222
+
 # @schema type:object;description:Horizontal Pod Autoscaler configuration
 autoscaling:
   # @schema type:boolean;default:false;description:Enable horizontal pod autoscaling
