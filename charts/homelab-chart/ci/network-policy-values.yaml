@@ -1,0 +1,25 @@
+deployment:
+  create: true
+  image:
+    repository: nginx
+    tag: "1.27"
+service:
+  create: true
+  port: 80
+networkPolicy:
+  enabled: true
+  ingress:
+    allowMonitoring: true
+    allowedNamespaces:
+      - media
+    ports:
+      - port: 80
+        protocol: TCP
+  egress:
+    restrict: true
+    rules:
+      - to:
+          - ipBlock:
+              cidr: 0.0.0.0/0
+              except:
+                - 192.168.0.0/16

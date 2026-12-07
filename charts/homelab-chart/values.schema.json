@@ -878,6 +878,109 @@
                 }
             }
         },
+        "networkPolicy": {
+            "description": "NetworkPolicy restricting traffic to and from the release's pods",
+            "type": "object",
+            "properties": {
+                "annotations": {
+                    "description": "Annotations to add to the NetworkPolicy",
+                    "type": "object",
+                    "additionalProperties": true
+                },
+                "egress": {
+                    "description": "Egress rules",
+                    "type": "object",
+                    "properties": {
+                        "allowDNS": {
+                            "description": "Allow DNS to kube-system when egress is restricted",
+                            "default": true,
+                            "type": "boolean"
+                        },
+                        "restrict": {
+                            "description": "Restrict egress. When false, all egress is allowed",
+                            "default": false,
+                            "type": "boolean"
+                        },
+                        "rules": {
+                            "description": "Raw NetworkPolicyEgressRule entries appended when egress is restricted",
+                            "type": "array",
+                            "items": {
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "enabled": {
+                    "description": "Specifies whether a NetworkPolicy should be created",
+                    "default": false,
+                    "type": "boolean"
+                },
+                "ingress": {
+                    "description": "Ingress rules",
+                    "type": "object",
+                    "properties": {
+                        "allowGateway": {
+                            "description": "Allow ingress from the Envoy Gateway namespace (HTTPRoute traffic)",
+                            "default": true,
+                            "type": "boolean"
+                        },
+                        "allowMonitoring": {
+                            "description": "Allow ingress from the monitoring namespace (Prometheus scraping)",
+                            "default": false,
+                            "type": "boolean"
+                        },
+                        "allowSameNamespace": {
+                            "description": "Allow ingress from pods in the release namespace",
+                            "default": false,
+                            "type": "boolean"
+                        },
+                        "allowedNamespaces": {
+                            "description": "Additional namespaces (by name) allowed to reach the pods",
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "from": {
+                            "description": "Additional raw NetworkPolicyPeer entries (spec.ingress[].from)",
+                            "type": "array",
+                            "items": {
+                                "type": "object"
+                            }
+                        },
+                        "gatewayNamespace": {
+                            "description": "Namespace the Envoy Gateway data plane runs in",
+                            "default": "envoy-gateway-system",
+                            "type": "string"
+                        },
+                        "monitoringNamespace": {
+                            "description": "Namespace Prometheus runs in",
+                            "default": "monitoring",
+                            "type": "string"
+                        },
+                        "ports": {
+                            "description": "Limit allowed ingress to these ports (spec.ingress[].ports). Empty allows all ports",
+                            "type": "array",
+                            "items": {
+                                "type": "object"
+                            }
+                        },
+                        "restrict": {
+                            "description": "Restrict ingress. When false, all ingress is allowed",
+                            "default": true,
+                            "type": "boolean"
+                        },
+                        "rules": {
+                            "description": "Additional raw NetworkPolicyIngressRule entries appended as-is",
+                            "type": "array",
+                            "items": {
+                                "type": "object"
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "postgres": {
             "description": "PostgreSQL configuration using CloudNativePG",
             "type": "object",
