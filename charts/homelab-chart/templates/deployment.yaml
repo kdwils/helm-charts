@@ -15,6 +15,16 @@ spec:
   {{- with .Values.deployment.deployStrategy }}
   strategy:
     type: {{ . }}
+    {{- $ru := $.Values.deployment.rollingUpdate | default dict }}
+    {{- if and (eq . "RollingUpdate") (or (hasKey $ru "maxSurge") (hasKey $ru "maxUnavailable")) }}
+    rollingUpdate:
+      {{- if hasKey $ru "maxSurge" }}
+      maxSurge: {{ $ru.maxSurge }}
+      {{- end }}
+      {{- if hasKey $ru "maxUnavailable" }}
+      maxUnavailable: {{ $ru.maxUnavailable }}
+      {{- end }}
+    {{- end }}
   {{- end }}
   selector:
     matchLabels:

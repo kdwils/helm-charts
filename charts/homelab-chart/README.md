@@ -54,6 +54,7 @@ Helm chart for generic kubernetes deployments
 | deployment.command | list | `[]` |  |
 | deployment.containers | list | `[]` |  |
 | deployment.create | bool | `false` |  |
+| deployment.rollingUpdate | object | `{}` |  |
 | deployment.deployStrategy | string | `"RollingUpdate"` |  |
 | deployment.dnsPolicy | string | `""` |  |
 | deployment.env | object | `{}` |  |

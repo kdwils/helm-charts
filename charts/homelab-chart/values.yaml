@@ -21,6 +21,8 @@ deployment:
   replicas: 1
   # @schema type:string;enum:[Recreate,RollingUpdate]
   deployStrategy: "RollingUpdate"
+  # @schema type:object;description:RollingUpdate parameters (only used when deployStrategy is RollingUpdate). Set maxSurge and/or maxUnavailable as an integer or percentage string. Example for a 2 replica workload that cannot surge (required anti-affinity, few schedulable nodes) is maxSurge 0 and maxUnavailable 1
+  rollingUpdate: {}
   # @schema type:string;description:pod hostname
   hostname: ""
   # @schema type:object;description:Container image configuration
