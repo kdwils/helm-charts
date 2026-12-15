@@ -17,6 +17,9 @@ spec:
   {{- with .Values.service.loadBalancerClass }}
   loadBalancerClass: {{ . }}
   {{- end }}
+  {{- with .Values.service.externalTrafficPolicy }}
+  externalTrafficPolicy: {{ . }}
+  {{- end }}
   ports:
     {{- if .Values.service.ports }}
     {{- range .Values.service.ports }}

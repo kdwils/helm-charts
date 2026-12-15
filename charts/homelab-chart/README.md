@@ -116,6 +116,7 @@ Helm chart for generic kubernetes deployments
 | securityPolicies | list | `[]` |  |
 | securityPolicy | object | `{}` |  |
 | service.create | bool | `false` |  |
+| service.externalTrafficPolicy | string | `""` |  |
 | service.loadBalancerClass | string | `""` |  |
 | service.name | string | `""` |  |
 | service.port | int | `0` |  |

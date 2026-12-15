@@ -1141,6 +1141,15 @@
                     "default": true,
                     "type": "boolean"
                 },
+                "externalTrafficPolicy": {
+                    "description": "External traffic policy (Local preserves client source IP for LoadBalancer/NodePort)",
+                    "enum": [
+                        "",
+                        "Cluster",
+                        "Local"
+                    ],
+                    "type": "string"
+                },
                 "loadBalancerClass": {
                     "description": "load balancer class",
                     "type": "string"
