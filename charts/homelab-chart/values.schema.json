@@ -427,6 +427,25 @@
                     "default": true,
                     "type": "boolean"
                 },
+                "rollingUpdate": {
+                    "description": "RollingUpdate parameters (only used when deployStrategy is RollingUpdate)",
+                    "type": "object",
+                    "properties": {
+                        "maxSurge": {
+                            "type": [
+                                "integer",
+                                "string"
+                            ]
+                        },
+                        "maxUnavailable": {
+                            "type": [
+                                "integer",
+                                "string"
+                            ]
+                        }
+                    },
+                    "additionalProperties": false
+                },
                 "deployStrategy": {
                     "type": "string",
                     "enum": [
