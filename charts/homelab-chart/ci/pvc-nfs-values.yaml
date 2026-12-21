@@ -1,0 +1,27 @@
+deployment:
+  create: true
+  replicas: 1
+  containers:
+    - name: test-container
+      image:
+        repository: busybox
+        tag: latest
+        pullPolicy: IfNotPresent
+      command:
+        - /bin/sh
+        - -c
+      args:
+        - sleep 3600
+
+pvc:
+  create: true
+  pvcs:
+    - name: media-nfs
+      size: 10Ti
+      accessMode: ReadWriteMany
+      nfs:
+        server: 192.168.0.170
+        path: /mnt/user/media
+      mountOptions:
+        - nfsvers=4.2
+        - hard
