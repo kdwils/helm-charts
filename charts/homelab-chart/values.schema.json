@@ -1069,6 +1069,13 @@
                                     "ReadWriteOncePod"
                                 ]
                             },
+                            "mountOptions": {
+                                "description": "Optional: NFS mount options for the created PV (requires nfs)",
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                }
+                            },
                             "mountPath": {
                                 "description": "Optional: Auto-mount this PVC at the specified path in the container",
                                 "type": "string"
@@ -1077,10 +1084,38 @@
                                 "description": "The exact name of the PVC resource in Kubernetes",
                                 "type": "string"
                             },
+                            "nfs": {
+                                "description": "Optional: also create a static NFS PersistentVolume bound to this PVC",
+                                "type": "object",
+                                "properties": {
+                                    "path": {
+                                        "description": "Exported path on the NFS server",
+                                        "type": "string"
+                                    },
+                                    "readOnly": {
+                                        "description": "Mount the export read-only",
+                                        "default": false,
+                                        "type": "boolean"
+                                    },
+                                    "server": {
+                                        "description": "NFS server address",
+                                        "type": "string"
+                                    }
+                                }
+                            },
                             "readOnly": {
                                 "description": "Optional: Mount as read-only",
                                 "default": false,
                                 "type": "boolean"
+                            },
+                            "reclaimPolicy": {
+                                "description": "Optional: PV reclaim policy for the created PV (requires nfs)",
+                                "type": "string",
+                                "enum": [
+                                    "Retain",
+                                    "Recycle",
+                                    "Delete"
+                                ]
                             },
                             "size": {
                                 "description": "Storage size (e.g., 10Gi, 1Ti). Required when creating PVCs",
