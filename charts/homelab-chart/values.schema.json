@@ -1110,7 +1110,6 @@
                             },
                             "reclaimPolicy": {
                                 "description": "Optional: PV reclaim policy for the created PV (requires nfs)",
-                                "default": "Retain",
                                 "type": "string",
                                 "enum": [
                                     "Retain",

@@ -11,10 +11,12 @@ metadata:
     {{- include "homelab-chart.labels" $ | nindent 4 }}
 spec:
   capacity:
-    storage: {{ .size | default "10Gi" }}
+    storage: {{ required "pvc.pvcs[].size is required when nfs is set" .size }}
   accessModes:
-    - {{ .accessMode | default "ReadWriteOnce" }}
-  persistentVolumeReclaimPolicy: {{ .reclaimPolicy | default "Retain" }}
+    - {{ required "pvc.pvcs[].accessMode is required when nfs is set" .accessMode }}
+  {{- with .reclaimPolicy }}
+  persistentVolumeReclaimPolicy: {{ . }}
+  {{- end }}
   storageClassName: ""
   {{- with .mountOptions }}
   mountOptions:
